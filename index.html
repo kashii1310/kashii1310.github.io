@@ -1,15 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <meta name="theme-color" content="#14252d">
-  <meta name="description" content="TechNest is a growing technology learning hub. Explore AWS, Linux, Python, DevOps, practical tutorials and learning resources.">
-
-  <title>TechNest | Where Curiosity Meets Technology</title>
-
+  <meta name="description" content="Learn Linux with TechNest: beginner-friendly notes, commands, a learning roadmap, terminal practice and a 10-question quiz.">
+  <title>Linux Learning Hub | TechNest</title>
   <style>
     :root {
       --navy: #14252d;
@@ -19,726 +15,496 @@
       --orange: #e9a66b;
       --muted: #718087;
       --border: #e8e5dc;
+      --green: #477b62;
+      --red: #a94d42;
     }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 90px;
-    }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--cream);
-      color: var(--navy);
-      line-height: 1.7;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    .container {
-      width: min(1120px, 90%);
-      margin: auto;
-    }
-
-    /* HEADER */
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(247,244,237,.96);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(12px);
-    }
-
-    nav {
-      min-height: 76px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      font-family: Georgia, serif;
-      font-size: 29px;
-      font-weight: bold;
-      letter-spacing: -1px;
-    }
-
-    .logo span {
-      color: #d88b4c;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 30px;
-      font-size: 13px;
-      font-weight: bold;
-    }
-
-    .nav-links a:hover {
-      color: #c57e44;
-    }
-
-    .nav-cta {
-      padding: 10px 18px;
-      background: var(--navy);
-      color: white;
-      border-radius: 5px;
-    }
-
-    .menu-btn {
-      display: none;
-      border: 0;
-      background: transparent;
-      color: var(--navy);
-      font-size: 25px;
-      cursor: pointer;
-    }
-
-    /* HERO */
-
-    .hero {
-      background: var(--navy);
-      color: white;
-      padding: 110px 0 95px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      width: 350px;
-      height: 350px;
-      border: 1px solid rgba(233,166,107,.3);
-      border-radius: 50%;
-      right: -100px;
-      top: -100px;
-      box-shadow:
-        0 0 0 45px rgba(233,166,107,.04),
-        0 0 0 90px rgba(233,166,107,.025);
-      pointer-events: none;
-    }
-
-    .eyebrow,
-    .section-label {
-      color: var(--orange);
-      font-size: 11px;
-      font-weight: bold;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
-
-    .eyebrow {
-      margin-bottom: 22px;
-    }
-
-    .hero h1 {
-      font-family: Georgia, serif;
-      font-size: clamp(43px, 7vw, 76px);
-      line-height: 1.13;
-      max-width: 800px;
-      font-weight: normal;
-      letter-spacing: -2px;
-    }
-
-    .hero h1 em {
-      color: var(--orange);
-    }
-
-    .hero-description {
-      max-width: 570px;
-      margin: 26px 0 32px;
-      color: #c5d0d2;
-      font-size: 16px;
-      line-height: 1.9;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 13px 21px;
-      border-radius: 5px;
-      font-size: 13px;
-      font-weight: bold;
-      transition: .25s;
-    }
-
-    .btn:hover {
-      transform: translateY(-3px);
-    }
-
-    .btn-primary {
-      background: var(--orange);
-      color: var(--navy);
-    }
-
-    .btn-secondary {
-      border: 1px solid #718087;
-      color: white;
-    }
-
-    .hero-note {
-      margin-top: 65px;
-      color: #9eafb3;
-      font-size: 11px;
-      letter-spacing: 2px;
-    }
-
-    /* ABOUT */
-
-    .intro {
-      padding: 95px 0;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 65px;
-      align-items: center;
-    }
-
-    .section-label {
-      color: #c57e44;
-      margin-bottom: 15px;
-    }
-
-    .section-title {
-      font-family: Georgia, serif;
-      font-size: clamp(32px, 4vw, 46px);
-      line-height: 1.25;
-      font-weight: normal;
-    }
-
-    .intro-text {
-      color: #64747a;
-      font-size: 15px;
-      line-height: 2;
-    }
-
-    /* LEARNING */
-
-    .learning {
-      padding: 85px 0 100px;
-      background: var(--white);
-    }
-
-    .section-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 25px;
-      margin-bottom: 42px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      font-size: 13px;
-      max-width: 350px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 17px;
-    }
-
-    .card {
-      background: white;
-      border: 1px solid var(--border);
-      padding: 27px 21px;
-      min-height: 245px;
-      transition: .25s;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: var(--orange);
-      box-shadow: 0 12px 30px rgba(20,37,45,.06);
-    }
-
-    .card-icon {
-      font-size: 29px;
-      margin-bottom: 23px;
-    }
-
-    .card h3 {
-      font-family: Georgia, serif;
-      font-size: 21px;
-      margin-bottom: 10px;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.9;
-    }
-
-    .card-link {
-      display: inline-block;
-      color: #bd7942;
-      font-size: 12px;
-      font-weight: bold;
-      margin-top: 18px;
-    }
-
-    .card-link:hover {
-      text-decoration: underline;
-    }
-
-    /* QUOTE */
-
-    .quote-section {
-      background: #eae7de;
-      padding: 90px 0;
-      text-align: center;
-    }
-
-    .quote-section blockquote {
-      font-family: Georgia, serif;
-      font-size: clamp(27px, 4vw, 43px);
-      max-width: 780px;
-      margin: auto;
-      line-height: 1.5;
-    }
-
-    .quote-section p {
-      margin-top: 22px;
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 2px;
-    }
-
-    /* RESOURCES */
-
-    .resources {
-      padding: 90px 0;
-    }
-
-    .resource-panel {
-      background: var(--navy);
-      color: white;
-      padding: 48px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 30px;
-      border-radius: 5px;
-    }
-
-    .resource-panel h2 {
-      font-family: Georgia, serif;
-      font-size: 33px;
-      margin-bottom: 12px;
-      font-weight: normal;
-    }
-
-    .resource-panel p {
-      color: #c5d0d2;
-      font-size: 14px;
-    }
-
-    /* FOOTER */
-
-    footer {
-      background: #101e24;
-      color: white;
-      padding: 35px 0;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    footer p {
-      color: #a8b6b9;
-      font-size: 12px;
-    }
-
-    /* MOBILE */
-
-    @media (max-width: 850px) {
-      .cards {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .intro {
-        gap: 30px;
-      }
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { font-family: Arial, Helvetica, sans-serif; background: var(--cream); color: var(--navy); line-height: 1.7; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .container { width: min(1120px, 90%); margin: auto; }
+    header { position: sticky; top: 0; z-index: 100; background: rgba(247,244,237,.96); border-bottom: 1px solid var(--border); backdrop-filter: blur(12px); }
+    nav { min-height: 76px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .logo { font-family: Georgia, serif; font-size: 29px; font-weight: bold; letter-spacing: -1px; }
+    .logo span { color: #d88b4c; }
+    .nav-links { display: flex; align-items: center; gap: 26px; font-size: 13px; font-weight: bold; }
+    .nav-links a:hover { color: #c57e44; }
+    .nav-cta { padding: 10px 18px; background: var(--navy); color: white; border-radius: 5px; }
+    .menu-btn { display: none; border: 0; background: transparent; color: var(--navy); font-size: 25px; }
+    .hero { background: var(--navy); color: white; padding: 88px 0 76px; position: relative; overflow: hidden; }
+    .hero::after { content: ""; position: absolute; width: 350px; height: 350px; border: 1px solid rgba(233,166,107,.3); border-radius: 50%; right: -100px; top: -100px; box-shadow: 0 0 0 45px rgba(233,166,107,.04), 0 0 0 90px rgba(233,166,107,.025); pointer-events: none; }
+    .eyebrow, .section-label { color: var(--orange); font-size: 11px; font-weight: bold; letter-spacing: 3px; text-transform: uppercase; }
+    .eyebrow { margin-bottom: 18px; }
+    .hero h1 { font-family: Georgia, serif; font-size: clamp(42px, 7vw, 70px); line-height: 1.13; max-width: 820px; font-weight: normal; letter-spacing: -2px; }
+    .hero h1 em { color: var(--orange); }
+    .hero-description { max-width: 650px; margin: 24px 0 28px; color: #c5d0d2; font-size: 16px; line-height: 1.9; }
+    .hero-actions { display: flex; gap: 13px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 12px 20px; border-radius: 5px; border: 0; font-size: 13px; font-weight: bold; transition: .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--orange); color: var(--navy); }
+    .btn-secondary { border: 1px solid #718087; color: white; background: transparent; }
+    .hero-note { margin-top: 44px; color: #9eafb3; font-size: 11px; letter-spacing: 2px; }
+    section.content-section { padding: 76px 0; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 34px; }
+    .section-label { color: #c57e44; margin-bottom: 12px; }
+    .section-title { font-family: Georgia, serif; font-size: clamp(30px, 4vw, 43px); line-height: 1.25; font-weight: normal; }
+    .section-heading p, .muted { color: var(--muted); font-size: 14px; max-width: 430px; }
+    .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; }
+    .intro-copy { color: #64747a; font-size: 15px; line-height: 2; }
+    .learning { background: var(--white); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .card { background: white; border: 1px solid var(--border); padding: 25px 22px; min-height: 190px; transition: .2s; }
+    .card:hover { transform: translateY(-4px); border-color: var(--orange); box-shadow: 0 12px 30px rgba(20,37,45,.06); }
+    .card-icon { font-size: 27px; margin-bottom: 13px; }
+    .card h3 { font-family: Georgia, serif; font-size: 21px; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .panel { background: var(--white); border: 1px solid var(--border); padding: 28px; border-radius: 5px; }
+    .command-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
+    .command { border: 1px solid var(--border); background: white; padding: 16px; border-radius: 4px; }
+    .command code { display: inline-block; background: #edf0ed; color: #a65e2e; padding: 3px 8px; border-radius: 4px; font-weight: bold; margin-bottom: 6px; }
+    .command p { color: var(--muted); font-size: 13px; }
+    .terminal-wrap { background: #101e24; border-radius: 8px; overflow: hidden; color: #eaf0eb; box-shadow: 0 16px 38px rgba(20,37,45,.12); }
+    .terminal-bar { padding: 13px 18px; background: #203943; display: flex; align-items: center; gap: 8px; color: #d8e1df; font-size: 12px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #e9a66b; display: inline-block; }
+    .terminal-body { padding: 24px; }
+    .terminal-prompt { color: #e9a66b; font-family: Consolas, monospace; font-size: 13px; margin-bottom: 9px; }
+    .challenge-title { font-family: Georgia, serif; font-size: 24px; margin-bottom: 8px; }
+    .challenge-text { color: #c5d0d2; margin-bottom: 18px; font-size: 14px; }
+    .terminal-controls { display: flex; gap: 10px; flex-wrap: wrap; }
+    .terminal-input { flex: 1 1 230px; min-width: 0; background: #0a151a; border: 1px solid #49616a; color: white; padding: 12px 14px; border-radius: 4px; outline: none; }
+    .terminal-input:focus { border-color: var(--orange); }
+    .terminal-output { white-space: pre-wrap; background: #0a151a; border: 1px solid #30464e; border-radius: 4px; padding: 14px; margin-top: 16px; min-height: 76px; color: #cfe1d4; font: 13px/1.7 Consolas, monospace; }
+    .terminal-footnote { color: #9eafb3; font-size: 11px; margin-top: 13px; }
+    .quiz-area { background: var(--white); }
+    .quiz-list { display: grid; gap: 16px; }
+    .quiz-question { background: white; border: 1px solid var(--border); padding: 20px; border-radius: 5px; }
+    .quiz-question h3 { font-size: 16px; margin-bottom: 13px; }
+    .quiz-option { display: flex; align-items: flex-start; gap: 9px; padding: 7px 9px; margin: 3px 0; border-radius: 4px; color: #53646a; font-size: 14px; cursor: pointer; }
+    .quiz-option:hover { background: #f7f4ed; }
+    .quiz-option input { margin-top: 5px; accent-color: #bd7942; }
+    .quiz-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+    .btn-dark { background: var(--navy); color: white; }
+    .btn-outline { background: transparent; color: var(--navy); border: 1px solid #9aa5a4; }
+    .quiz-result { margin-top: 18px; padding: 17px; border-radius: 5px; background: #edf1ec; color: var(--navy); white-space: pre-line; font-size: 14px; }
+    .quiz-result:empty { display: none; }
+    .resource-panel { background: var(--navy); color: white; padding: 38px; display: flex; justify-content: space-between; align-items: center; gap: 25px; border-radius: 5px; }
+    .resource-panel h2 { font-family: Georgia, serif; font-size: 30px; margin-bottom: 9px; font-weight: normal; }
+    .resource-panel p { color: #c5d0d2; font-size: 14px; }
+    footer { background: #101e24; color: white; padding: 30px 0; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+    footer p { color: #a8b6b9; font-size: 12px; }
+    @media (max-width: 850px) { .cards { grid-template-columns: repeat(2, 1fr); } .intro-grid { gap: 28px; } }
     @media (max-width: 650px) {
-      nav {
-        min-height: 68px;
-      }
-
-      .menu-btn {
-        display: block;
-      }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 68px;
-        left: 0;
-        width: 100%;
-        background: var(--cream);
-        padding: 25px 5%;
-        flex-direction: column;
-        align-items: flex-start;
-        border-bottom: 1px solid var(--border);
-      }
-
-      .nav-links.open {
-        display: flex;
-      }
-
-      .hero {
-        padding: 75px 0;
-      }
-
-      .hero h1 {
-        letter-spacing: -1px;
-      }
-
-      .intro {
-        grid-template-columns: 1fr;
-        padding: 65px 0;
-      }
-
-      .section-heading {
-        display: block;
-      }
-
-      .section-heading p {
-        margin-top: 15px;
-      }
-
-      .cards {
-        grid-template-columns: 1fr;
-      }
-
-      .resource-panel {
-        display: block;
-        padding: 30px 23px;
-      }
-
-      .resource-panel .btn {
-        margin-top: 25px;
-      }
-
-      .footer-inner {
-        flex-direction: column;
-        align-items: flex-start;
-      }
+      nav { min-height: 68px; } .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; width: 100%; background: var(--cream); padding: 22px 5%; flex-direction: column; align-items: flex-start; border-bottom: 1px solid var(--border); }
+      .nav-links.open { display: flex; } .hero { padding: 68px 0; } .hero h1 { letter-spacing: -1px; }
+      .intro-grid { grid-template-columns: 1fr; } .section-heading { display: block; } .section-heading p { margin-top: 12px; }
+      .cards, .command-grid { grid-template-columns: 1fr; } .resource-panel { display: block; padding: 28px 23px; }
+      .resource-panel .btn { margin-top: 20px; } .footer-inner { flex-direction: column; align-items: flex-start; }
+      .terminal-body { padding: 18px; }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-      }
-    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
   </style>
 </head>
-
 <body>
-
-  <!-- NAVIGATION -->
-
   <header>
     <div class="container">
       <nav aria-label="Main navigation">
-
-        <a href="#home" class="logo">TechNest<span>.</span></a>
-
-        <button
-          class="menu-btn"
-          id="menuBtn"
-          aria-label="Open navigation menu"
-          aria-expanded="false"
-          aria-controls="navLinks">
-          ☰
-        </button>
-
+        <a href="index.html" class="logo">TechNest<span>.</span></a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">☰</button>
         <div class="nav-links" id="navLinks">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#learning">Explore</a>
-          <a href="#resources">Resources</a>
-          <a
-            href="https://github.com/kashii1310"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="nav-cta">
-            GitHub ↗
-          </a>
+          <a href="index.html">Home</a>
+          <a href="#topics">Topics</a>
+          <a href="#commands">Commands</a>
+          <a href="#practice">Practice</a>
+          <a href="#quiz">Quiz</a>
+          <a href="https://github.com/kashii1310" target="_blank" rel="noopener noreferrer" class="nav-cta">GitHub ↗</a>
         </div>
-
       </nav>
     </div>
   </header>
 
   <main>
-
-    <!-- HERO -->
-
-    <section class="hero" id="home">
+    <section class="hero">
       <div class="container">
-
-        <div class="eyebrow">
-          A little corner of the tech world
-        </div>
-
-        <h1>
-          Where curiosity meets <em>technology.</em>
-        </h1>
-
-        <p class="hero-description">
-          Welcome to TechNest — a space to explore new ideas,
-          understand technology, develop practical skills and
-          turn curiosity into something meaningful.
-        </p>
-
+        <div class="eyebrow">TECHNEST / LINUX LEARNING HUB</div>
+        <h1>Get comfortable with <em>Linux.</em></h1>
+        <p class="hero-description">Start with the command line, understand how Linux works and build confidence through clear notes, practical examples and hands-on practice.</p>
         <div class="hero-actions">
-          <a href="#learning" class="btn btn-primary">
-            Explore learning areas ↗
-          </a>
-
-          <a href="#about" class="btn btn-secondary">
-            Discover TechNest
-          </a>
+          <a href="#topics" class="btn btn-primary">Start learning ↗</a>
+          <a href="#practice" class="btn btn-secondary">Try terminal practice</a>
         </div>
-
-        <div class="hero-note">
-          LEARN. BUILD. SHARE. &nbsp; · &nbsp; KEEP EXPLORING.
-        </div>
-
+        <div class="hero-note">LEARN THE BASICS. PRACTISE THE COMMANDS. BUILD YOUR SKILLS.</div>
       </div>
     </section>
 
-    <!-- ABOUT -->
-
-    <section class="container intro" id="about">
-
-      <div>
-        <div class="section-label">01 / THE IDEA</div>
-
-        <h2 class="section-title">
-          A place to learn, experiment and grow.
-        </h2>
+    <section class="content-section">
+      <div class="container intro-grid">
+        <div>
+          <div class="section-label">01 / YOUR LINUX JOURNEY</div>
+          <h2 class="section-title">One command at a time.</h2>
+        </div>
+        <p class="intro-copy">Linux is an operating system widely used in servers, cloud platforms and development environments. This learning space is designed to help you understand the fundamentals gradually. Read a concept, try a command in a safe environment and revisit the quiz whenever you want to check your understanding.</p>
       </div>
-
-      <p class="intro-text">
-        Technology is always evolving, and learning should
-        never stop.
-
-        TechNest is a growing knowledge space where concepts
-        become easier to understand through notes, tutorials,
-        practical examples and projects.
-
-        Whether you're taking your first steps or exploring
-        something new, there's always something more to discover.
-      </p>
-
     </section>
 
-    <!-- LEARNING AREAS -->
-
-    <section class="learning" id="learning">
+    <section class="content-section learning" id="topics">
       <div class="container">
-
         <div class="section-heading">
-          <div>
-            <div class="section-label">02 / EXPLORE AND LEARN</div>
-
-            <h2 class="section-title">
-              Find your next curiosity.
-            </h2>
-          </div>
-
-          <p>
-            Explore different areas of technology.
-            Start with a concept, follow your curiosity
-            and keep building.
-          </p>
+          <div><div class="section-label">02 / LEARNING ROADMAP</div><h2 class="section-title">Build your Linux foundation.</h2></div>
+          <p>Follow these topics in order, or jump to the area you want to practise.</p>
         </div>
-
         <div class="cards">
-
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">☁️</div>
-            <h3>Cloud & AWS</h3>
-            <p>
-              Explore cloud computing, AWS services,
-              architecture and practical cloud projects.
-            </p>
-            <a href="#resources" class="card-link">
-              Explore more ↗
-            </a>
-          </article>
-
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">⌨️</div>
-            <h3>Linux</h3>
-            <p>
-              Understand Linux commands, shell basics,
-              system administration and terminal skills.
-            </p>
-            <a href="#resources" class="card-link">
-              Explore more ↗
-            </a>
-          </article>
-
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">🐍</div>
-            <h3>Python</h3>
-            <p>
-              Discover programming fundamentals, Python
-              concepts, scripts and small projects.
-            </p>
-            <a href="linux.html" class="card-link">
-              Explore linux ↗
-            </a>
-          </article>
-
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">⚙️</div>
-            <h3>DevOps</h3>
-            <p>
-              Learn automation, Git, CI/CD, containers
-              and modern development workflows.
-            </p>
-            <a href="#resources" class="card-link">
-              Explore more ↗
-            </a>
-          </article>
-
+          <article class="card"><div class="card-icon">🐧</div><h3>Linux Fundamentals</h3><p>Understand what Linux is, distributions, the kernel, shell and terminal.</p></article>
+          <article class="card"><div class="card-icon">📁</div><h3>Files & Directories</h3><p>Navigate the filesystem and learn how to create, copy, move and inspect files.</p></article>
+          <article class="card"><div class="card-icon">⌨️</div><h3>Essential Commands</h3><p>Practise everyday commands such as pwd, ls, cd, mkdir, touch and cat.</p></article>
+          <article class="card"><div class="card-icon">🔐</div><h3>Users & Permissions</h3><p>Learn users, groups, ownership and the basics of file permissions.</p></article>
+          <article class="card"><div class="card-icon">📊</div><h3>Processes & System</h3><p>Explore running processes and useful system information commands.</p></article>
+          <article class="card"><div class="card-icon">⚙️</div><h3>Package Management</h3><p>Understand how Linux distributions install and manage software packages.</p></article>
         </div>
       </div>
     </section>
 
-    <!-- INSPIRATION -->
-
-    <section class="quote-section">
+    <section class="content-section" id="commands">
       <div class="container">
-
-        <blockquote>
-          "Every expert was once a beginner.
-          Every big idea started with a little curiosity."
-        </blockquote>
-
-        <p>KEEP LEARNING. KEEP BUILDING.</p>
-
+        <div class="section-heading">
+          <div><div class="section-label">03 / COMMAND REFERENCE</div><h2 class="section-title">Commands worth knowing.</h2></div>
+          <p>These are introductory examples. Practise them in your own learning environment and check command help when needed.</p>
+        </div>
+        <div class="command-grid">
+          <div class="command"><code>pwd</code><p>Print the current working directory.</p></div>
+          <div class="command"><code>ls</code><p>List files and directories.</p></div>
+          <div class="command"><code>cd</code><p>Change the current directory.</p></div>
+          <div class="command"><code>mkdir</code><p>Create a new directory.</p></div>
+          <div class="command"><code>touch</code><p>Create an empty file or update its timestamp.</p></div>
+          <div class="command"><code>cat</code><p>Display the contents of a file.</p></div>
+          <div class="command"><code>cp</code><p>Copy files or directories.</p></div>
+          <div class="command"><code>mv</code><p>Move or rename files and directories.</p></div>
+          <div class="command"><code>whoami</code><p>Display the current username.</p></div>
+          <div class="command"><code>ps</code><p>Display information about running processes.</p></div>
+          <div class="command"><code>chmod</code><p>Change file or directory permissions.</p></div>
+          <div class="command"><code>man</code><p>Open the manual page for a command.</p></div>
+        </div>
       </div>
     </section>
 
-    <!-- RESOURCES -->
-
-    <section class="resources" id="resources">
+    <section class="content-section learning" id="practice">
       <div class="container">
-
-        <div class="resource-panel">
-
-          <div>
-            <div class="section-label">03 / COMING TOGETHER</div>
-
-            <h2>Knowledge grows when shared.</h2>
-
-            <p>
-              Notes, learning resources, practical guides
-              and projects — all in one growing space.
-            </p>
+        <div class="section-heading">
+          <div><div class="section-label">04 / HANDS-ON PRACTICE</div><h2 class="section-title">Try the terminal challenges.</h2></div>
+          <p>This is a learning simulator. It checks the expected answer; it does not run commands on your computer.</p>
+        </div>
+        <div class="terminal-wrap">
+          <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:8px">TechNest — Linux Practice</span></div>
+          <div class="terminal-body">
+            <div class="terminal-prompt">learner@technest:~$ practice</div>
+            <h3 class="challenge-title" id="challengeTitle">Challenge 1 of 4</h3>
+            <p class="challenge-text" id="challengeText">Find out which directory you are currently in.</p>
+            <div class="terminal-controls">
+              <input class="terminal-input" id="commandInput" type="text" placeholder="Type your Linux command..." autocomplete="off" aria-label="Enter a Linux command">
+              <button class="btn btn-primary" id="runCommand" type="button">Run command</button>
+              <button class="btn btn-secondary" id="nextChallenge" type="button">Next</button>
+              <button class="btn btn-secondary" id="resetGame" type="button">Restart</button>
+            </div>
+            <div class="terminal-output" id="terminalOutput" role="status" aria-live="polite">Challenge loaded. Enter your command.</div>
+            <p class="terminal-footnote">Tip: type the command exactly as requested. Use Next to move through the four challenges.</p>
           </div>
-
-          <a
-            href="https://github.com/kashii1310"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-primary">
-            Visit GitHub ↗
-          </a>
-
         </div>
       </div>
     </section>
 
-  </main>
+    <section class="content-section quiz-area" id="quiz">
+      <div class="container">
+        <div class="section-heading">
+          <div><div class="section-label">05 / CHECK YOUR KNOWLEDGE</div><h2 class="section-title">Linux basics quiz.</h2></div>
+          <p>Answer all 10 questions, submit your answers and review the explanations. You can reset and try again.</p>
+        </div>
+        <div class="panel">
+          <div class="quiz-list" id="quizQuestions"></div>
+          <div class="quiz-actions">
+            <button class="btn btn-dark" id="checkQuiz" type="button">Submit quiz</button>
+            <button class="btn btn-outline" id="resetQuiz" type="button">Reset quiz</button>
+          </div>
+          <div class="quiz-result" id="quizResult" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
 
-  <!-- FOOTER -->
+    <section class="content-section">
+      <div class="container">
+        <div class="resource-panel">
+          <div><div class="section-label">06 / KEEP EXPLORING</div><h2>Learning grows with practice.</h2><p>Return to TechNest to explore more topics, notes and practical learning resources.</p></div>
+          <a href="index.html" class="btn btn-primary">Back to TechNest ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
     <div class="container footer-inner">
-
-      <a href="#home" class="logo">
-        TechNest<span>.</span>
-      </a>
-
-      <p>
-        Learn. Build. Share.
-        &nbsp; © <span id="year"></span> TechNest.
-      </p>
-
+      <a href="index.html" class="logo">TechNest<span>.</span></a>
+      <p>Learn. Build. Share. &nbsp; © <span id="year"></span> TechNest.</p>
       <p>Made with curiosity.</p>
-
     </div>
   </footer>
 
-  <!-- MOBILE MENU AND FOOTER YEAR -->
-
   <script>
-    const menuBtn = document.getElementById("menuBtn");
-    const navLinks = document.getElementById("navLinks");
+    document.addEventListener("DOMContentLoaded", () => {
+      const year = document.getElementById("year");
+      if (year) year.textContent = new Date().getFullYear();
 
-    menuBtn.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
+      // Mobile navigation
+      const menuBtn = document.getElementById("menuBtn");
+      const navLinks = document.getElementById("navLinks");
 
-      menuBtn.setAttribute("aria-expanded", String(isOpen));
+      if (menuBtn && navLinks) {
+        menuBtn.addEventListener("click", () => {
+          const isOpen = navLinks.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", String(isOpen));
+          menuBtn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+          menuBtn.textContent = isOpen ? "✕" : "☰";
+        });
 
-      menuBtn.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation menu" : "Open navigation menu"
-      );
+        navLinks.querySelectorAll("a").forEach(link => {
+          link.addEventListener("click", () => {
+            navLinks.classList.remove("open");
+            menuBtn.setAttribute("aria-expanded", "false");
+            menuBtn.setAttribute("aria-label", "Open navigation menu");
+            menuBtn.textContent = "☰";
+          });
+        });
+      }
 
-      menuBtn.textContent = isOpen ? "✕" : "☰";
-    });
+      // Linux terminal practice simulator
+      const challenges = [
+        {
+          title: "Challenge 1 of 4",
+          text: "Find out which directory you are currently in. Hint: use the command that prints the working directory.",
+          answer: "pwd",
+          output: "/home/learner",
+          success: "Correct! pwd displays your current working directory."
+        },
+        {
+          title: "Challenge 2 of 4",
+          text: "List the files and folders in the current directory.",
+          answer: "ls",
+          output: "Documents  Downloads  Projects  welcome.txt",
+          success: "Great! ls lists files and directories."
+        },
+        {
+          title: "Challenge 3 of 4",
+          text: "Create a directory named projects. Hint: mkdir is used to create directories.",
+          answer: "mkdir projects",
+          output: "Directory 'projects' created successfully.",
+          success: "Well done! You created a directory in the simulator."
+        },
+        {
+          title: "Challenge 4 of 4",
+          text: "Display the contents of welcome.txt. Hint: use cat.",
+          answer: "cat welcome.txt",
+          output: "Welcome to TechNest Linux learning!",
+          success: "Excellent! cat displays the contents of a file."
+        }
+      ];
 
-    document.querySelectorAll("#navLinks a").forEach(link => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuBtn.setAttribute("aria-expanded", "false");
-        menuBtn.setAttribute("aria-label", "Open navigation menu");
-        menuBtn.textContent = "☰";
+      let currentChallenge = 0;
+      let completed = [false, false, false, false];
+      const input = document.getElementById("commandInput");
+      const output = document.getElementById("terminalOutput");
+      const title = document.getElementById("challengeTitle");
+      const description = document.getElementById("challengeText");
+
+      function showChallenge() {
+        const challenge = challenges[currentChallenge];
+        title.textContent = challenge.title;
+        description.textContent = challenge.text;
+        input.value = "";
+        output.textContent = completed[currentChallenge]
+          ? "You have already completed this challenge. You can try it again!"
+          : "Challenge loaded. Enter your command.";
+        input.focus();
+      }
+
+      function runCommand() {
+        const command = input.value.trim().replace(/\s+/g, " ");
+        const challenge = challenges[currentChallenge];
+
+        if (!command) {
+          output.textContent = "Please enter a command first.";
+          return;
+        }
+
+        if (command === challenge.answer) {
+          completed[currentChallenge] = true;
+          output.textContent = challenge.success + "\n\nOutput:\n" + challenge.output;
+
+          if (completed.every(Boolean)) {
+            output.textContent += "\n\nAll four challenges completed. Congratulations!";
+          }
+        } else {
+          output.textContent = "Not quite! Read the hint and try again. This simulator checks the expected command for this challenge.";
+        }
+      }
+
+      document.getElementById("runCommand").addEventListener("click", runCommand);
+      input.addEventListener("keydown", event => {
+        if (event.key === "Enter") runCommand();
       });
+
+      document.getElementById("nextChallenge").addEventListener("click", () => {
+        if (currentChallenge < challenges.length - 1) {
+          currentChallenge++;
+          showChallenge();
+        } else {
+          output.textContent = "You are at the last challenge. Press Restart to play again.";
+        }
+      });
+
+      document.getElementById("resetGame").addEventListener("click", () => {
+        currentChallenge = 0;
+        completed = [false, false, false, false];
+        showChallenge();
+      });
+
+      // Ten-question Linux quiz
+      const questions = [
+        {
+          question: "Which command displays your current working directory?",
+          options: ["ls", "pwd", "cd", "mkdir"],
+          answer: "b",
+          explanation: "pwd prints the present working directory."
+        },
+        {
+          question: "Which command lists files and directories?",
+          options: ["cat", "rm", "ls", "touch"],
+          answer: "c",
+          explanation: "ls lists files and directories."
+        },
+        {
+          question: "Which command changes the current directory?",
+          options: ["cd", "pwd", "cp", "echo"],
+          answer: "a",
+          explanation: "cd is used to change directories."
+        },
+        {
+          question: "Which command creates a new directory?",
+          options: ["touch", "mkdir", "mv", "cat"],
+          answer: "b",
+          explanation: "mkdir creates directories."
+        },
+        {
+          question: "Which command displays the contents of a text file?",
+          options: ["chmod", "ps", "cat", "whoami"],
+          answer: "c",
+          explanation: "cat displays the contents of files."
+        },
+        {
+          question: "Which command copies files or directories?",
+          options: ["cp", "mv", "rm", "pwd"],
+          answer: "a",
+          explanation: "cp copies files and directories."
+        },
+        {
+          question: "Which command changes file permissions?",
+          options: ["ls", "chmod", "cd", "mkdir"],
+          answer: "b",
+          explanation: "chmod modifies file permissions."
+        },
+        {
+          question: "Which command displays the current username?",
+          options: ["uname", "who", "whoami", "hostname"],
+          answer: "c",
+          explanation: "whoami displays the current user's username."
+        },
+        {
+          question: "Which command displays information about running processes?",
+          options: ["ps", "pwd", "touch", "clear"],
+          answer: "a",
+          explanation: "ps displays information about active processes."
+        },
+        {
+          question: "Which command moves or renames a file?",
+          options: ["cat", "mkdir", "mv", "ls"],
+          answer: "c",
+          explanation: "mv moves or renames files and directories."
+        }
+      ];
+
+      const quizContainer = document.getElementById("quizQuestions");
+      const quizResult = document.getElementById("quizResult");
+
+      questions.forEach((item, index) => {
+        const box = document.createElement("div");
+        box.className = "quiz-question";
+
+        const heading = document.createElement("h3");
+        heading.textContent = `${index + 1}. ${item.question}`;
+        box.appendChild(heading);
+
+        item.options.forEach((option, optionIndex) => {
+          const label = document.createElement("label");
+          label.className = "quiz-option";
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = `q${index + 1}`;
+          radio.value = String.fromCharCode(97 + optionIndex);
+
+          label.appendChild(radio);
+          label.appendChild(document.createTextNode(option));
+          box.appendChild(label);
+        });
+
+        quizContainer.appendChild(box);
+      });
+
+      document.getElementById("checkQuiz").addEventListener("click", () => {
+        let score = 0;
+        let attempted = 0;
+        const review = [];
+
+        questions.forEach((question, index) => {
+          const selected = document.querySelector(`input[name="q${index + 1}"]:checked`);
+
+          if (selected) {
+            attempted++;
+            if (selected.value === question.answer) {
+              score++;
+              review.push(`Question ${index + 1}: Correct.`);
+            } else {
+              review.push(`Question ${index + 1}: Incorrect. ${question.explanation}`);
+            }
+          }
+        });
+
+        if (attempted < questions.length) {
+          quizResult.textContent = `You answered ${attempted} out of 10 questions. Please answer all 10 before submitting.`;
+          return;
+        }
+
+        let message;
+        if (score === 10) {
+          message = "Excellent! Perfect score — you have a strong grasp of these Linux basics.";
+        } else if (score >= 7) {
+          message = "Good work! Review the explanations below and keep practising.";
+        } else {
+          message = "Good attempt! Revisit the command reference and try the quiz again.";
+        }
+
+        quizResult.textContent = `Your final score: ${score}/10\n${message}\n\n${review.join("\n")}`;
+      });
+
+      document.getElementById("resetQuiz").addEventListener("click", () => {
+        document.querySelectorAll('#quizQuestions input[type="radio"]').forEach(radio => {
+          radio.checked = false;
+        });
+        quizResult.textContent = "";
+      });
+
+      showChallenge();
     });
-
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
   </script>
-
 </body>
 </html>
