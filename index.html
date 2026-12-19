@@ -1,0 +1,744 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#14252d">
+  <meta name="description" content="TechNest is a growing technology learning hub. Explore AWS, Linux, Python, DevOps, practical tutorials and learning resources.">
+
+  <title>TechNest | Where Curiosity Meets Technology</title>
+
+  <style>
+    :root {
+      --navy: #14252d;
+      --navy-light: #203943;
+      --cream: #f7f4ed;
+      --white: #fffefa;
+      --orange: #e9a66b;
+      --muted: #718087;
+      --border: #e8e5dc;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--navy);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    /* HEADER */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247,244,237,.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: Georgia, serif;
+      font-size: 29px;
+      font-weight: bold;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: #d88b4c;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .nav-links a:hover {
+      color: #c57e44;
+    }
+
+    .nav-cta {
+      padding: 10px 18px;
+      background: var(--navy);
+      color: white;
+      border-radius: 5px;
+    }
+
+    .menu-btn {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: var(--navy);
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      background: var(--navy);
+      color: white;
+      padding: 110px 0 95px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      border: 1px solid rgba(233,166,107,.3);
+      border-radius: 50%;
+      right: -100px;
+      top: -100px;
+      box-shadow:
+        0 0 0 45px rgba(233,166,107,.04),
+        0 0 0 90px rgba(233,166,107,.025);
+      pointer-events: none;
+    }
+
+    .eyebrow,
+    .section-label {
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow {
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(43px, 7vw, 76px);
+      line-height: 1.13;
+      max-width: 800px;
+      font-weight: normal;
+      letter-spacing: -2px;
+    }
+
+    .hero h1 em {
+      color: var(--orange);
+    }
+
+    .hero-description {
+      max-width: 570px;
+      margin: 26px 0 32px;
+      color: #c5d0d2;
+      font-size: 16px;
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 21px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: bold;
+      transition: .25s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: var(--navy);
+    }
+
+    .btn-secondary {
+      border: 1px solid #718087;
+      color: white;
+    }
+
+    .hero-note {
+      margin-top: 65px;
+      color: #9eafb3;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    /* ABOUT */
+
+    .intro {
+      padding: 95px 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .section-label {
+      color: #c57e44;
+      margin-bottom: 15px;
+    }
+
+    .section-title {
+      font-family: Georgia, serif;
+      font-size: clamp(32px, 4vw, 46px);
+      line-height: 1.25;
+      font-weight: normal;
+    }
+
+    .intro-text {
+      color: #64747a;
+      font-size: 15px;
+      line-height: 2;
+    }
+
+    /* LEARNING */
+
+    .learning {
+      padding: 85px 0 100px;
+      background: var(--white);
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 25px;
+      margin-bottom: 42px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 350px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 17px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 27px 21px;
+      min-height: 245px;
+      transition: .25s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--orange);
+      box-shadow: 0 12px 30px rgba(20,37,45,.06);
+    }
+
+    .card-icon {
+      font-size: 29px;
+      margin-bottom: 23px;
+    }
+
+    .card h3 {
+      font-family: Georgia, serif;
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .card-link {
+      display: inline-block;
+      color: #bd7942;
+      font-size: 12px;
+      font-weight: bold;
+      margin-top: 18px;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* QUOTE */
+
+    .quote-section {
+      background: #eae7de;
+      padding: 90px 0;
+      text-align: center;
+    }
+
+    .quote-section blockquote {
+      font-family: Georgia, serif;
+      font-size: clamp(27px, 4vw, 43px);
+      max-width: 780px;
+      margin: auto;
+      line-height: 1.5;
+    }
+
+    .quote-section p {
+      margin-top: 22px;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 2px;
+    }
+
+    /* RESOURCES */
+
+    .resources {
+      padding: 90px 0;
+    }
+
+    .resource-panel {
+      background: var(--navy);
+      color: white;
+      padding: 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+      border-radius: 5px;
+    }
+
+    .resource-panel h2 {
+      font-family: Georgia, serif;
+      font-size: 33px;
+      margin-bottom: 12px;
+      font-weight: normal;
+    }
+
+    .resource-panel p {
+      color: #c5d0d2;
+      font-size: 14px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #101e24;
+      color: white;
+      padding: 35px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    footer p {
+      color: #a8b6b9;
+      font-size: 12px;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 850px) {
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .intro {
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 650px) {
+      nav {
+        min-height: 68px;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        background: var(--cream);
+        padding: 25px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hero {
+        padding: 75px 0;
+      }
+
+      .hero h1 {
+        letter-spacing: -1px;
+      }
+
+      .intro {
+        grid-template-columns: 1fr;
+        padding: 65px 0;
+      }
+
+      .section-heading {
+        display: block;
+      }
+
+      .section-heading p {
+        margin-top: 15px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .resource-panel {
+        display: block;
+        padding: 30px 23px;
+      }
+
+      .resource-panel .btn {
+        margin-top: 25px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <header>
+    <div class="container">
+      <nav aria-label="Main navigation">
+
+        <a href="#home" class="logo">TechNest<span>.</span></a>
+
+        <button
+          class="menu-btn"
+          id="menuBtn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="navLinks">
+          ☰
+        </button>
+
+        <div class="nav-links" id="navLinks">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#learning">Explore</a>
+          <a href="#resources">Resources</a>
+          <a
+            href="https://github.com/kashii1310"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-cta">
+            GitHub ↗
+          </a>
+        </div>
+
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+      <div class="container">
+
+        <div class="eyebrow">
+          A little corner of the tech world
+        </div>
+
+        <h1>
+          Where curiosity meets <em>technology.</em>
+        </h1>
+
+        <p class="hero-description">
+          Welcome to TechNest — a space to explore new ideas,
+          understand technology, develop practical skills and
+          turn curiosity into something meaningful.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#learning" class="btn btn-primary">
+            Explore learning areas ↗
+          </a>
+
+          <a href="#about" class="btn btn-secondary">
+            Discover TechNest
+          </a>
+        </div>
+
+        <div class="hero-note">
+          LEARN. BUILD. SHARE. &nbsp; · &nbsp; KEEP EXPLORING.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="container intro" id="about">
+
+      <div>
+        <div class="section-label">01 / THE IDEA</div>
+
+        <h2 class="section-title">
+          A place to learn, experiment and grow.
+        </h2>
+      </div>
+
+      <p class="intro-text">
+        Technology is always evolving, and learning should
+        never stop.
+
+        TechNest is a growing knowledge space where concepts
+        become easier to understand through notes, tutorials,
+        practical examples and projects.
+
+        Whether you're taking your first steps or exploring
+        something new, there's always something more to discover.
+      </p>
+
+    </section>
+
+    <!-- LEARNING AREAS -->
+
+    <section class="learning" id="learning">
+      <div class="container">
+
+        <div class="section-heading">
+          <div>
+            <div class="section-label">02 / EXPLORE AND LEARN</div>
+
+            <h2 class="section-title">
+              Find your next curiosity.
+            </h2>
+          </div>
+
+          <p>
+            Explore different areas of technology.
+            Start with a concept, follow your curiosity
+            and keep building.
+          </p>
+        </div>
+
+        <div class="cards">
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">☁️</div>
+            <h3>Cloud & AWS</h3>
+            <p>
+              Explore cloud computing, AWS services,
+              architecture and practical cloud projects.
+            </p>
+            <a href="#resources" class="card-link">
+              Explore more ↗
+            </a>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">⌨️</div>
+            <h3>Linux</h3>
+            <p>
+              Understand Linux commands, shell basics,
+              system administration and terminal skills.
+            </p>
+            <a href="#resources" class="card-link">
+              Explore more ↗
+            </a>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🐍</div>
+            <h3>Python</h3>
+            <p>
+              Discover programming fundamentals, Python
+              concepts, scripts and small projects.
+            </p>
+            <a href="#resources" class="card-link">
+              Explore more ↗
+            </a>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">⚙️</div>
+            <h3>DevOps</h3>
+            <p>
+              Learn automation, Git, CI/CD, containers
+              and modern development workflows.
+            </p>
+            <a href="#resources" class="card-link">
+              Explore more ↗
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- INSPIRATION -->
+
+    <section class="quote-section">
+      <div class="container">
+
+        <blockquote>
+          "Every expert was once a beginner.
+          Every big idea started with a little curiosity."
+        </blockquote>
+
+        <p>KEEP LEARNING. KEEP BUILDING.</p>
+
+      </div>
+    </section>
+
+    <!-- RESOURCES -->
+
+    <section class="resources" id="resources">
+      <div class="container">
+
+        <div class="resource-panel">
+
+          <div>
+            <div class="section-label">03 / COMING TOGETHER</div>
+
+            <h2>Knowledge grows when shared.</h2>
+
+            <p>
+              Notes, learning resources, practical guides
+              and projects — all in one growing space.
+            </p>
+          </div>
+
+          <a
+            href="https://github.com/kashii1310"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary">
+            Visit GitHub ↗
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="container footer-inner">
+
+      <a href="#home" class="logo">
+        TechNest<span>.</span>
+      </a>
+
+      <p>
+        Learn. Build. Share.
+        &nbsp; © <span id="year"></span> TechNest.
+      </p>
+
+      <p>Made with curiosity.</p>
+
+    </div>
+  </footer>
+
+  <!-- MOBILE MENU AND FOOTER YEAR -->
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+
+      menuBtn.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
+
+      menuBtn.textContent = isOpen ? "✕" : "☰";
+    });
+
+    document.querySelectorAll("#navLinks a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "Open navigation menu");
+        menuBtn.textContent = "☰";
+      });
+    });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
